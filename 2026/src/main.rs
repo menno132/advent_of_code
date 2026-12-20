@@ -1,6 +1,6 @@
 mod days;
 
-use days::{day_1};
+use days::{day_1, day_2};
 use std::env;
 use std::fs;
 
@@ -12,12 +12,13 @@ fn main() -> Result<(), std::io::Error> {
     let cwd = env::current_dir().unwrap();
     let file_path = cwd.join("data").join(format!("day_{}.txt", day));
     let challenge_input = fs::read_to_string(file_path)?;
-    let challenge_input = challenge_input.lines();
-
-    match day.as_str() {
+    
+    let answer = match day.as_str() {
         "1" => day_1::solve(challenge_input, part),
+        "2" => day_2::solve(challenge_input, part),
         _ => unimplemented!()
     };
-
+    
+    print!("{}", answer);
     Ok(())
 }
