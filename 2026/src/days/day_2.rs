@@ -12,7 +12,6 @@ fn part_1(input: String) -> u64 {
     for char in input.chars() {
         let waypoint_position = pattern.chars().position(|c| c == char).unwrap();
         let current_waypoint = distance % pattern.len();
-        print!("waypoint: {waypoint_position}, current: {current_waypoint}, distance: {distance}\n");
         if waypoint_position <= current_waypoint {
             distance += pattern.len() - (current_waypoint - waypoint_position);
         }
@@ -24,5 +23,25 @@ fn part_1(input: String) -> u64 {
 }
 
 fn part_2(input: String) -> u64 {
-    todo!()
+    let pattern = "roygbv";
+    let mut distance = 0;
+    let mut sorted_input: Vec<char> = vec![];
+    for ordered_char in "rvbgyo".chars() {
+        for char in input.chars() {
+            if ordered_char == char {
+                sorted_input.push(char);
+            }
+        }
+    }
+    for char in sorted_input {
+        let waypoint_position = pattern.chars().position(|c| c == char).unwrap();
+        let current_waypoint = distance % pattern.len();
+        if waypoint_position <= current_waypoint {
+            distance += pattern.len() - (current_waypoint - waypoint_position);
+        }
+        else {
+            distance += waypoint_position - current_waypoint;
+        }
+    }
+    return distance as u64;
 }
