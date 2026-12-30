@@ -1,6 +1,5 @@
 mod days;
 
-use days::{day_1, day_2};
 use std::env;
 use std::fs;
 
@@ -14,8 +13,9 @@ fn main() -> Result<(), std::io::Error> {
     let challenge_input = fs::read_to_string(file_path)?;
     
     let answer = match day.as_str() {
-        "1" => day_1::solve(challenge_input, part),
-        "2" => day_2::solve(challenge_input, part),
+        "1" => days::day_1::solve(challenge_input, part),
+        "2" => days::day_2::solve(challenge_input, part),
+        "3" => days::day_3::solve(challenge_input, part),
         _ => unimplemented!()
     };
     
