@@ -1,6 +1,5 @@
 use std::str::Lines;
 use core::range::Range;
-use std::collections::HashMap;
 
 pub fn solve(input: String, part: u8) -> u64 {
     let input = input.lines();

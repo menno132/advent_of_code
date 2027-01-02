@@ -17,6 +17,7 @@ fn main() -> Result<(), std::io::Error> {
         "2" => days::day_2::solve(challenge_input, part),
         "3" => days::day_3::solve(challenge_input, part),
         "4" => days::day_4::solve(challenge_input, part),
+        "5" => days::day_5::solve(challenge_input, part),
         _ => unimplemented!()
     };
     
